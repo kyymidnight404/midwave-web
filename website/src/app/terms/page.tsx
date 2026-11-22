@@ -49,14 +49,16 @@ export default function TermsPage() {
               02. BOT FUNCTIONALITY &amp; ZERO VIRTUAL ECONOMY
             </h2>
             <p className="text-sm text-[#888888] leading-relaxed">
-              Midwave provides four interactive mini-games, three image-generation
-              utilities (/media brat, /media qc / !qc, and dynamic !igf),
-              multi-platform media downloads (/media download), AniList anime
-              search (/anime), Pinterest search (/pin), BMKG Indonesia weather
-              forecasts (/weather), connection diagnostics (/ping), Auto Role
-              (/autorole), feedback (!feedback), and a Gemini AI assistant
-              (/ai and !ai). Midwave does not provide user profiles, score
-              leaderboards, virtual economies, or paid subscriptions.
+              Midwave provides four interactive mini-games and Game Center
+              sessions, image-generation utilities (/media brat, /media qc /
+              !qc, and dynamic !igf), multi-platform media downloads (/media
+              download), AniList anime search (/anime), Pinterest search
+              (/pin), BMKG Indonesia weather forecasts (/weather), connection
+              diagnostics (/ping), lyrics lookup, Auto Role (/autorole),
+              feedback (!feedback), and a Gemini AI assistant (/ai and !ai).
+              Game Center session and participant records may be persisted in
+              the bot&apos;s SQLite database. Midwave does not provide a virtual
+              economy or paid subscriptions.
             </p>
           </section>
 
@@ -82,9 +84,12 @@ export default function TermsPage() {
               Midwave is provided on an &ldquo;as-is&rdquo; and
               &ldquo;as-available&rdquo; basis without uptime guarantees.
               Availability depends on Discord&apos;s gateway and API, BMKG open
-              weather data, media/GIF providers, and Google Gemini API
-              availability. Features may be updated, rate-limited, or temporarily
-              unavailable during maintenance.
+              weather data, AniList, Pinterest, supported media platforms via
+              yt-dlp, LRCLIB, iTunes, optional Genius API, GIF providers, Google
+              Gemini, and Tavily Search. Requests sent to these services are
+              subject to their own terms and privacy policies. Features may be
+              updated, rate-limited, or temporarily unavailable during
+              maintenance.
             </p>
           </section>
 
