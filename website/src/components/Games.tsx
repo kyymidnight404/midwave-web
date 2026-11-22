@@ -1,186 +1,305 @@
 "use client";
 
-import { useState } from "react";
-import { ChevronDown, ChevronUp, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import {
+  Coins,
+  Grid3X3,
+  Hand,
+  HelpCircle,
+  Sparkles,
+  Users,
+  X,
+} from "lucide-react";
 import { GAMES, type GameEntry } from "@/data/games";
+import { Badge } from "./ui/Badge";
+import { Button } from "./ui/Button";
+import { Card } from "./ui/Card";
+import { Reveal } from "./ui/Reveal";
+import { SectionHeading } from "./ui/SectionHeading";
 
-export function Games() {
-  const [expandedId, setExpandedId] = useState<string | null>(null);
-  const [modalGame, setModalGame] = useState<GameEntry | null>(null);
+function GamePreviewMotif({ id }: { id: string }) {
+  if (id === "coinflip") {
+    return (
+      <div className="flex items-center gap-2">
+        <span className="w-9 h-9 rounded-full bg-soft-blue/30 border border-soft-blue text-cobalt flex items-center justify-center">
+          <Coins className="w-4 h-4" aria-hidden="true" />
+        </span>
+        <div className="flex items-center gap-1.5 font-mono text-[11px]">
+          <span className="px-2 py-1 rounded-lg bg-cobalt text-white font-semibold">
+            Heads
+          </span>
+          <span className="px-2 py-1 rounded-lg bg-snow border border-mist text-slate">
+            Tails
+          </span>
+        </div>
+      </div>
+    );
+  }
 
-  const toggleExpand = (id: string) => {
-    setExpandedId((prev) => (prev === id ? null : id));
-  };
+  if (id === "rps") {
+    return (
+      <div className="flex items-center gap-2">
+        <span className="w-9 h-9 rounded-full bg-soft-blue/30 border border-soft-blue text-cobalt flex items-center justify-center">
+          <Hand className="w-4 h-4" aria-hidden="true" />
+        </span>
+        <div className="flex items-center gap-1 text-[11px] font-medium">
+          <span className="px-2 py-1 rounded-lg bg-snow border border-mist text-midnight">
+            Rock
+          </span>
+          <span className="px-2 py-1 rounded-lg bg-soft-blue/25 border border-soft-blue text-cobalt">
+            Paper
+          </span>
+          <span className="px-2 py-1 rounded-lg bg-snow border border-mist text-midnight">
+            Scissors
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "tictactoe") {
+    const cells = ["X", "O", "", "", "X", "", "O", "", "X"];
+    return (
+      <div className="flex items-center gap-2.5">
+        <span className="w-9 h-9 rounded-full bg-soft-blue/30 border border-soft-blue text-cobalt flex items-center justify-center">
+          <Grid3X3 className="w-4 h-4" aria-hidden="true" />
+        </span>
+        <div className="grid grid-cols-3 gap-1" aria-hidden="true">
+          {cells.map((cell, i) => (
+            <span
+              key={i}
+              className={`w-5 h-5 rounded text-[10px] font-mono font-bold flex items-center justify-center border ${
+                cell === "X"
+                  ? "bg-cobalt text-white border-royal"
+                  : cell === "O"
+                    ? "bg-soft-blue/30 text-cobalt border-soft-blue"
+                    : "bg-snow border-mist text-transparent"
+              }`}
+            >
+              {cell || "."}
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <section id="games" className="max-w-[1200px] mx-auto px-6 py-20 dotted-divider">
-      <div className="space-y-3 mb-12">
-        <span className="font-mono text-xs text-[#666666] uppercase tracking-widest block">
-          [ 02 // ARCADE PROTOCOL ]
-        </span>
-        <h2 className="font-display text-2xl sm:text-4xl text-white uppercase tracking-tight">
-          INTERACTIVE GAMES.
-        </h2>
-        <p className="text-[#888888] text-sm sm:text-base max-w-2xl">
-          Play solo or challenge friends with interactive buttons and zero
-          points through four mini-games inside Discord.
-        </p>
+    <div className="flex items-center gap-2">
+      <span className="w-9 h-9 rounded-full bg-soft-blue/30 border border-soft-blue text-cobalt flex items-center justify-center">
+        <HelpCircle className="w-4 h-4" aria-hidden="true" />
+      </span>
+      <div className="flex items-center gap-1 font-mono text-[11px]" aria-hidden="true">
+        {["A", "B", "C", "D"].map((opt) => (
+          <span
+            key={opt}
+            className={`w-6 h-6 rounded-lg flex items-center justify-center border font-semibold ${
+              opt === "B"
+                ? "bg-success/15 border-success/40 text-success"
+                : "bg-snow border-mist text-slate"
+            }`}
+          >
+            {opt}
+          </span>
+        ))}
       </div>
+    </div>
+  );
+}
 
-      <div className="border border-[#252525] divide-y divide-dotted divide-[#252525] bg-[#050505]">
-        {GAMES.map((game) => {
-          const isOpen = expandedId === game.id;
-          return (
-            <div key={game.id} className="transition-colors hover:bg-[#101010]">
-              <div className="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div className="flex items-start gap-4 sm:gap-6">
-                  <span className="font-display text-lg sm:text-xl text-[#666666] shrink-0 pt-0.5">
-                    {game.number}
-                  </span>
-                  <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <h3 className="font-display text-base sm:text-lg text-white uppercase">
+export function Games() {
+  const [modalGame, setModalGame] = useState<GameEntry | null>(null);
+
+  useEffect(() => {
+    if (!modalGame) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setModalGame(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [modalGame]);
+
+  return (
+    <section
+      id="games"
+      className="scroll-mt-20 py-16 sm:py-20 lg:py-24 border-t border-mist/80"
+    >
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-10">
+        <Reveal>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <SectionHeading
+              eyebrow="Mini-Games"
+              title="Play solo or challenge server friends."
+              description="Four interactive games inside Discord using unified button lobbies and zero points, profiles, or leaderboards."
+            />
+
+            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface border border-mist shadow-[var(--mw-shadow-soft-sm)] text-xs font-medium text-slate self-start lg:self-auto">
+              <Sparkles className="w-3.5 h-3.5 text-cobalt" aria-hidden="true" />
+              <span>Purely for fun · Zero points recorded</span>
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {GAMES.map((game, idx) => (
+            <Reveal key={game.id} delayMs={idx * 50} className="flex">
+              <Card
+                variant="interactive"
+                className="p-6 flex flex-col justify-between gap-5 w-full"
+              >
+                <div className="space-y-4">
+                  {/* Top visual strip */}
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <GamePreviewMotif id={game.id} />
+                    <span className="font-mono text-xs font-semibold text-slate bg-snow border border-mist px-2.5 py-1 rounded-full">
+                      {game.number}
+                    </span>
+                  </div>
+
+                  {/* Title & Mode Labels */}
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-display text-xl font-bold text-midnight">
                         {game.title}
                       </h3>
                       {game.modes.map((mode) => (
-                        <span
+                        <Badge
                           key={mode}
-                          className="px-2 py-0.5 border border-[#252525] bg-[#101010] font-mono text-[10px] text-[#888888] uppercase"
+                          variant={mode === "Solo" ? "mist" : "soft"}
+                          className="text-[11px]"
                         >
+                          {mode !== "Solo" && (
+                            <Users className="w-3 h-3" aria-hidden="true" />
+                          )}
                           {mode}
-                        </span>
+                        </Badge>
                       ))}
                     </div>
-                    <p className="text-sm text-[#888888]">{game.shortDescription}</p>
-                    <div className="font-mono text-xs text-[#666666]">
-                      DIFFICULTIES: {game.difficulties.join(" • ")}
-                    </div>
+
+                    <p className="text-sm text-slate leading-relaxed">
+                      {game.shortDescription}
+                    </p>
+                  </div>
+
+                  <div className="text-xs font-medium text-slate">
+                    Mode details:{" "}
+                    <span className="text-midnight">
+                      {game.difficulties.join(" · ")}
+                    </span>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 lg:shrink-0 pl-9 lg:pl-0">
-                  <code className="px-3 py-1.5 bg-[#101010] border border-[#252525] font-mono text-xs text-white">
+                {/* Bottom Command + Rules Trigger */}
+                <div className="pt-4 border-t border-mist/80 flex flex-wrap items-center justify-between gap-3">
+                  <code className="px-3 py-1.5 rounded-lg soft-inset font-mono text-xs font-medium text-midnight">
                     {game.command}
                   </code>
-                  <button
-                    type="button"
-                    onClick={() => toggleExpand(game.id)}
-                    aria-expanded={isOpen}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#252525] hover:border-white hover:bg-[#1a1a1a] font-mono text-xs text-[#888888] hover:text-white uppercase transition-colors cursor-pointer"
-                  >
-                    <span>{isOpen ? "HIDE" : "DETAILS"}</span>
-                    {isOpen ? (
-                      <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
-                    ) : (
-                      <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setModalGame(game)}
-                    className="px-3 py-1.5 border border-[#252525] hover:border-white hover:bg-[#1a1a1a] font-mono text-xs text-white uppercase transition-colors cursor-pointer"
-                  >
-                    MODAL
-                  </button>
-                </div>
-              </div>
 
-              {isOpen && (
-                <div className="px-5 sm:px-6 pb-6 pt-2 pl-14 sm:pl-16 border-t border-dotted border-[#252525] bg-[#101010] space-y-4">
-                  <p className="text-sm text-[#888888] leading-relaxed">
-                    {game.fullDescription}
-                  </p>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3 font-mono text-xs">
-                    <div className="p-3 border border-[#252525] bg-[#050505]">
-                      <div className="text-[#666666] uppercase mb-1">SOLO</div>
-                      <code className="text-white break-all">{game.soloSyntax}</code>
-                    </div>
-                    <div className="p-3 border border-[#252525] bg-[#050505]">
-                      <div className="text-[#666666] uppercase mb-1">MULTIPLAYER</div>
-                      <code className="text-white break-all">
-                        {game.multiplayerSyntax}
-                      </code>
-                    </div>
-                    <div className="p-3 border border-[#252525] bg-[#050505]">
-                      <div className="text-[#666666] uppercase mb-1">
-                        MOVE / PREFIX
-                      </div>
-                      <code className="text-white break-all">
-                        {game.moveSyntax} ({game.prefixCommand})
-                      </code>
-                    </div>
-                  </div>
-                  <ul className="space-y-1 font-mono text-xs text-[#888888]">
-                    {game.rules.map((rule) => (
-                      <li key={rule}>• {rule}</li>
-                    ))}
-                  </ul>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => setModalGame(game)}
+                  >
+                    Rules &amp; Syntax
+                  </Button>
                 </div>
-              )}
-            </div>
-          );
-        })}
+              </Card>
+            </Reveal>
+          ))}
+        </div>
       </div>
 
+      {/* Accessible Game Details Modal */}
       {modalGame && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="game-modal-title"
-          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-midnight/55 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setModalGame(null)}
         >
-          <div
-            className="w-full max-w-xl border border-white bg-[#050505] p-6 space-y-5"
+          <Card
+            variant="elevated"
+            radius="3xl"
+            className="w-full max-w-xl p-6 sm:p-7 space-y-5 max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-dotted border-[#252525] pb-4">
-              <div>
-                <div className="font-mono text-xs text-[#666666] uppercase">
-                  GAME {modalGame.number} {"//"} {modalGame.command}
+            <div className="flex items-start justify-between gap-4 border-b border-mist pb-4">
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="soft">Game {modalGame.number}</Badge>
+                  <code className="font-mono text-xs text-slate">
+                    {modalGame.command}
+                  </code>
                 </div>
                 <h3
                   id="game-modal-title"
-                  className="font-display text-xl text-white uppercase mt-1"
+                  className="font-display text-2xl font-bold text-midnight"
                 >
                   {modalGame.title}
                 </h3>
               </div>
+
               <button
                 type="button"
                 onClick={() => setModalGame(null)}
                 aria-label="Close game details"
-                className="p-1.5 border border-[#252525] hover:border-white text-white cursor-pointer"
+                className="w-9 h-9 rounded-xl bg-snow border border-mist text-slate hover:text-midnight hover:border-sky/60 flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
-            <p className="text-sm text-[#888888] leading-relaxed">
+            <p className="text-sm text-slate leading-relaxed">
               {modalGame.fullDescription}
             </p>
 
-            <div className="space-y-2 font-mono text-xs">
-              <div className="p-3 border border-[#252525] bg-[#101010]">
-                <span className="text-[#666666]">SOLO: </span>
-                <span className="text-white">{modalGame.soloSyntax}</span>
+            <div className="space-y-2.5 text-xs">
+              <div className="p-3.5 rounded-xl soft-inset space-y-1">
+                <div className="font-semibold uppercase tracking-wider text-slate text-[11px]">
+                  Solo Mode
+                </div>
+                <code className="font-mono text-midnight block break-words">
+                  {modalGame.soloSyntax}
+                </code>
               </div>
-              <div className="p-3 border border-[#252525] bg-[#101010]">
-                <span className="text-[#666666]">1V1 CHALLENGE: </span>
-                <span className="text-white">{modalGame.multiplayerSyntax}</span>
+
+              <div className="p-3.5 rounded-xl soft-inset space-y-1">
+                <div className="font-semibold uppercase tracking-wider text-slate text-[11px]">
+                  Multiplayer Challenge
+                </div>
+                <code className="font-mono text-midnight block break-words">
+                  {modalGame.multiplayerSyntax}
+                </code>
               </div>
-              <div className="p-3 border border-[#252525] bg-[#101010]">
-                <span className="text-[#666666]">MOVE: </span>
-                <span className="text-white">{modalGame.moveSyntax}</span>
+
+              <div className="p-3.5 rounded-xl soft-inset space-y-1">
+                <div className="font-semibold uppercase tracking-wider text-slate text-[11px]">
+                  Controls
+                </div>
+                <code className="font-mono text-midnight block break-words">
+                  {modalGame.moveSyntax}
+                </code>
               </div>
             </div>
 
-            <ul className="space-y-1.5 font-mono text-xs text-[#888888] border-t border-dotted border-[#252525] pt-4">
-              {modalGame.rules.map((rule) => (
-                <li key={rule}>• {rule}</li>
-              ))}
-            </ul>
-          </div>
+            <div className="pt-3 border-t border-mist space-y-2">
+              <div className="text-xs font-semibold uppercase tracking-wider text-midnight">
+                Rules
+              </div>
+              <ul className="space-y-1.5 text-sm text-slate">
+                {modalGame.rules.map((rule) => (
+                  <li key={rule} className="flex items-start gap-2">
+                    <span
+                      className="w-1.5 h-1.5 rounded-full bg-cobalt mt-2 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{rule}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Card>
         </div>
       )}
     </section>

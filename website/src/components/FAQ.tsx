@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Minus, Plus } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { FAQ_ITEMS } from "@/data/faq";
+import { Reveal } from "./ui/Reveal";
+import { SectionHeading } from "./ui/SectionHeading";
 
 export function FAQ() {
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0].id);
@@ -12,60 +14,88 @@ export function FAQ() {
   };
 
   return (
-    <section id="faq" className="max-w-[1200px] mx-auto px-6 py-20 dotted-divider">
-      <div className="space-y-3 mb-12">
-        <span className="font-mono text-xs text-[#666666] uppercase tracking-widest block">
-          [ 08 // DOCUMENTATION ]
-        </span>
-        <h2 className="font-display text-2xl sm:text-4xl text-white uppercase tracking-tight">
-          FREQUENTLY ASKED QUESTIONS.
-        </h2>
-      </div>
+    <section
+      id="faq"
+      className="scroll-mt-20 py-16 sm:py-20 lg:py-24 border-t border-mist/80"
+    >
+      <div className="max-w-4xl mx-auto px-5 sm:px-6 space-y-10">
+        <Reveal>
+          <SectionHeading
+            eyebrow="FAQ"
+            title="Frequently asked questions."
+            description="Clear answers about features, permissions, data handling, and how Midwave operates inside Discord."
+            align="center"
+          />
+        </Reveal>
 
-      <div className="border border-[#252525] divide-y divide-dotted divide-[#252525] bg-[#050505]">
-        {FAQ_ITEMS.map((item, idx) => {
-          const isOpen = openId === item.id;
-          return (
-            <div key={item.id}>
-              <button
-                type="button"
-                onClick={() => toggle(item.id)}
-                aria-expanded={isOpen}
-                aria-controls={`faq-panel-${item.id}`}
-                className="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-left hover:bg-[#101010] transition-colors cursor-pointer"
+        <div className="space-y-3">
+          {FAQ_ITEMS.map((item, idx) => {
+            const isOpen = openId === item.id;
+            return (
+              <div
+                key={item.id}
+                className={`rounded-2xl bg-surface border transition-all duration-200 ${
+                  isOpen
+                    ? "border-sky/65 shadow-[var(--mw-shadow-soft-md)]"
+                    : "border-mist shadow-[var(--mw-shadow-soft-sm)] hover:border-sky/45"
+                }`}
               >
-                <div className="flex items-baseline gap-4">
-                  <span className="font-mono text-xs text-[#666666]">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <span className="font-sans text-sm sm:text-base font-medium text-white">
-                    {item.question}
-                  </span>
-                </div>
-                {isOpen ? (
-                  <Minus
-                    className="w-4 h-4 text-white shrink-0"
-                    aria-hidden="true"
-                  />
-                ) : (
-                  <Plus
-                    className="w-4 h-4 text-[#888888] shrink-0"
-                    aria-hidden="true"
-                  />
-                )}
-              </button>
+                <button
+                  type="button"
+                  id={`faq-trigger-${item.id}`}
+                  onClick={() => toggle(item.id)}
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${item.id}`}
+                  className="w-full p-5 sm:px-6 flex items-center justify-between gap-4 text-left cursor-pointer rounded-2xl"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <span
+                      className={`w-7 h-7 rounded-lg font-mono text-xs font-semibold flex items-center justify-center shrink-0 transition-colors ${
+                        isOpen
+                          ? "bg-cobalt text-white"
+                          : "bg-snow border border-mist text-slate"
+                      }`}
+                    >
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="font-display text-sm sm:text-base font-semibold text-midnight">
+                      {item.question}
+                    </span>
+                  </div>
 
-              {isOpen && (
+                  <span
+                    className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                      isOpen
+                        ? "bg-soft-blue/30 text-cobalt"
+                        : "bg-snow text-slate"
+                    }`}
+                  >
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform duration-200 ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </span>
+                </button>
+
                 <div
                   id={`faq-panel-${item.id}`}
-                  className="px-5 sm:px-6 pb-6 pt-1 pl-12 sm:pl-14 text-sm text-[#888888] leading-relaxed bg-[#101010] border-t border-dotted border-[#252525]"
+                  role="region"
+                  aria-labelledby={`faq-trigger-${item.id}`}
+                  data-open={isOpen}
+                  className="accordion-panel"
                 >
-                  {item.answer}
+                  <div>
+                    <div className="px-5 sm:px-6 pb-5 pt-0 pl-15 sm:pl-16 text-sm text-slate leading-relaxed">
+                      {item.answer}
+                    </div>
+                  </div>
                 </div>
-              )}
-            </div>
-          );
-        })}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

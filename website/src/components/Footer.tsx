@@ -1,110 +1,128 @@
 import Link from "next/link";
-import { SITE_CONFIG } from "@/lib/constants";
+import { NAV_SECTIONS, SITE_CONFIG } from "@/lib/constants";
+import { MidwaveMascot } from "./ui/MidwaveMascot";
 
 export function Footer() {
+  const supportHref = SITE_CONFIG.discordSupportUrl || SITE_CONFIG.ownerDiscordUrl;
+
   return (
-    <footer className="border-t border-dotted border-[#252525] bg-[#050505] mt-auto">
-      <div className="max-w-[1200px] mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-dotted border-[#252525]">
-          <div className="space-y-3">
-            <div className="font-display text-lg text-white">MIDWAVE</div>
-            <p className="text-xs text-[#888888] leading-relaxed max-w-xs">
-              Multifunctional Discord entertainment bot: four mini-games, three
-              image generators, yt-dlp downloader, AniList &amp; Pinterest
-              search, BMKG weather, diagnostics, and contextual Gemini AI.
+    <footer className="border-t border-mist bg-surface mt-auto">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 py-14 sm:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-mist">
+          {/* Brand Column */}
+          <div className="space-y-3.5">
+            <Link href="/#hero" className="inline-flex items-center gap-2.5">
+              <MidwaveMascot variant="navbar" decorative />
+              <span className="font-display text-lg font-extrabold tracking-tight text-midnight">
+                MIDWAVE
+              </span>
+            </Link>
+            <p className="text-xs font-semibold text-cobalt">
+              Making Discord More Fun.
+            </p>
+            <p className="text-xs text-slate leading-relaxed max-w-xs">
+              Games, creative tools, media utilities, BMKG weather updates, and
+              contextual Gemini AI — built into one clean Discord bot.
             </p>
           </div>
 
+          {/* Navigation */}
           <div className="space-y-3">
-            <div className="font-mono text-xs text-[#666666] uppercase tracking-widest">
-              NAVIGATION
+            <div className="text-xs font-semibold uppercase tracking-wider text-midnight">
+              Navigation
             </div>
-            <ul className="space-y-2 font-mono text-xs text-[#888888]">
-              <li>
-                <Link href="/#hero" className="hover:text-white transition-colors">
-                  HOME
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#creative-tools"
-                  className="hover:text-white transition-colors"
-                >
-                  FEATURES
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#commands"
-                  className="hover:text-white transition-colors"
-                >
-                  COMMANDS
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#why-how"
-                  className="hover:text-white transition-colors"
-                >
-                  ABOUT
-                </Link>
-              </li>
+            <ul className="space-y-2 text-sm text-slate">
+              {NAV_SECTIONS.map((item) => (
+                <li key={item.id}>
+                  <Link
+                    href={`/#${item.id}`}
+                    className="hover:text-cobalt transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
+          {/* Community & Source */}
           <div className="space-y-3">
-            <div className="font-mono text-xs text-[#666666] uppercase tracking-widest">
-              RESOURCES
+            <div className="text-xs font-semibold uppercase tracking-wider text-midnight">
+              Resources
             </div>
-            <ul className="space-y-2 font-mono text-xs text-[#888888]">
+            <ul className="space-y-2 text-sm text-slate">
+              <li>
+                <a
+                  href={SITE_CONFIG.discordInviteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-cobalt transition-colors"
+                >
+                  Invite Bot
+                </a>
+              </li>
               <li>
                 <a
                   href={SITE_CONFIG.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-cobalt transition-colors"
                 >
-                  GITHUB
+                  GitHub
                 </a>
               </li>
               <li>
                 <a
-                  href={SITE_CONFIG.discordSupportUrl || SITE_CONFIG.ownerDiscordUrl}
+                  href={supportHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-cobalt transition-colors"
                 >
-                  DISCORD SUPPORT
+                  Discord Support
                 </a>
               </li>
             </ul>
           </div>
 
+          {/* Legal */}
           <div className="space-y-3">
-            <div className="font-mono text-xs text-[#666666] uppercase tracking-widest">
-              LEGAL
+            <div className="text-xs font-semibold uppercase tracking-wider text-midnight">
+              Legal
             </div>
-            <ul className="space-y-2 font-mono text-xs text-[#888888]">
+            <ul className="space-y-2 text-sm text-slate">
               <li>
-                <Link href="/terms" className="hover:text-white transition-colors">
-                  TERMS OF SERVICE
+                <Link
+                  href="/terms"
+                  className="hover:text-cobalt transition-colors"
+                >
+                  Terms of Service
                 </Link>
               </li>
               <li>
                 <Link
                   href="/privacy"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-cobalt transition-colors"
                 >
-                  PRIVACY POLICY
+                  Privacy Policy
                 </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-[#666666] uppercase tracking-wider">
-          <span>© 2026 MIDWAVE. ALL RIGHTS RESERVED.</span>
-          <span>MONOCHROME EDITORIAL // NEXT.JS APP ROUTER</span>
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate">
+          <span>© 2026 MIDWAVE. All rights reserved.</span>
+          <span>
+            Maintained by{" "}
+            <a
+              href={SITE_CONFIG.ownerGithubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-midnight hover:text-cobalt transition-colors"
+            >
+              {SITE_CONFIG.ownerName}
+            </a>
+          </span>
         </div>
       </div>
     </footer>

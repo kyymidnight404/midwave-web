@@ -16,36 +16,67 @@ export const SITE_CONFIG = {
 } as const;
 
 export const NAV_SECTIONS = [
-  { id: "hero", label: "HOME" },
-  { id: "creative-tools", label: "CREATIVE" },
-  { id: "games", label: "GAMES" },
-  { id: "multiplayer", label: "MULTIPLAYER" },
-  { id: "ai", label: "AI" },
-  { id: "why-how", label: "ABOUT" },
-  { id: "commands", label: "COMMANDS" },
-  { id: "getting-started", label: "START" },
+  { id: "hero", label: "Home" },
+  { id: "features", label: "Features" },
+  { id: "games", label: "Games" },
+  { id: "commands", label: "Commands" },
   { id: "faq", label: "FAQ" },
 ] as const;
 
 export const OAUTH_SCOPES = ["bot", "applications.commands"] as const;
 
-export const REQUIRED_PERMISSIONS = [
-  { name: "View Channels", note: "Required to read command triggers" },
-  { name: "Send Messages", note: "Required to post game boards, weather, and AI replies" },
-  { name: "Embed Links", note: "Required for structured Discord embeds & welcome message" },
-  { name: "Attach Files", note: "Required for /brat, !igf, /qc PNGs, media & feature icons" },
-  { name: "Read Message History", note: "Required for reply-mode !qc / !igf and active game boards" },
-  { name: "Add Reactions", note: "Required for automatic ❌ / ✅ reactions on Quiz chat answers" },
+export type PermissionTier = "Required" | "Recommended" | "Optional";
+
+export interface PermissionItem {
+  name: string;
+  note: string;
+  tier: PermissionTier;
+}
+
+export const REQUIRED_PERMISSIONS: readonly PermissionItem[] = [
+  {
+    name: "View Channels",
+    note: "Required to read command triggers",
+    tier: "Required",
+  },
+  {
+    name: "Send Messages",
+    note: "Required to post game boards, weather, and AI replies",
+    tier: "Required",
+  },
+  {
+    name: "Embed Links",
+    note: "Required for structured Discord embeds & welcome message",
+    tier: "Required",
+  },
+  {
+    name: "Attach Files",
+    note: "Required for /brat, !igf, /qc PNGs, media & feature icons",
+    tier: "Required",
+  },
+  {
+    name: "Read Message History",
+    note: "Required for reply-mode !qc / !igf and active game boards",
+    tier: "Required",
+  },
+  {
+    name: "Add Reactions",
+    note: "Required for automatic ❌ / ✅ reactions on Quiz chat answers",
+    tier: "Required",
+  },
   {
     name: "Use External Emojis",
     note: "Recommended — renders Midwave custom application emojis cleanly",
+    tier: "Recommended",
   },
   {
     name: "Manage Roles",
     note: "Optional — required for /autorole automatic member roles",
+    tier: "Optional",
   },
   {
     name: "Manage Messages",
     note: "Optional — manages secret prefix choices cleanly",
+    tier: "Optional",
   },
-] as const;
+];

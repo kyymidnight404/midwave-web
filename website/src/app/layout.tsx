@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Inter, Silkscreen } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { SITE_CONFIG } from "@/lib/constants";
 import "./globals.css";
 
-const silkscreen = Silkscreen({
-  weight: ["400", "700"],
+const plusJakartaSans = Plus_Jakarta_Sans({
+  weight: ["500", "600", "700", "800"],
   subsets: ["latin"],
-  variable: "--font-silkscreen",
+  variable: "--font-plus-jakarta",
   display: "swap",
 });
 
@@ -67,9 +67,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${silkscreen.variable} ${inter.variable} ${ibmPlexMono.variable} h-full antialiased`}
+      className={`${plusJakartaSans.variable} ${inter.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#050505] text-white font-sans">
+      <body className="min-h-full flex flex-col bg-snow text-midnight font-sans">
         {children}
       </body>
     </html>
