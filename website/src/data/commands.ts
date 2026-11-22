@@ -27,10 +27,10 @@ export const COMMANDS: CommandEntry[] = [
     slashCommand: null,
     prefixCommand: "!coinflip",
     description:
-      "Flip a coin solo using Heads/Tails buttons or challenge a friend with Accept/Reject and secret choice buttons.",
+      "Open the unified Coin Flip lobby (Solo Mode or User Select opponent + Start), flip solo instantly, or challenge a friend 1v1.",
     slashExample: null,
     prefixExample: "!coinflip  •  !cf heads  •  !cf @user",
-    notes: "Prefix alias: !cf • Zero points recorded",
+    notes: "Prefix alias: !cf • Unified lobby UI • Zero points recorded",
   },
   {
     id: "rps",
@@ -39,10 +39,10 @@ export const COMMANDS: CommandEntry[] = [
     slashCommand: null,
     prefixCommand: "!rps",
     description:
-      "Play instant solo Rock Paper Scissors or a Best-of-3 1v1 match using interactive secret choice buttons.",
+      "Open the unified Rock Paper Scissors lobby (Solo Mode or User Select opponent + Start), or play a Best-of-3 1v1 match with secret choice buttons.",
     slashExample: null,
-    prefixExample: "!rps rock  •  !rps batu  •  !rps @user",
-    notes: "Supports English & Indonesian choices • Best of 3 in 1v1 • Zero points",
+    prefixExample: "!rps  •  !rps rock  •  !rps batu  •  !rps @user",
+    notes: "Supports English & Indonesian choices • Unified lobby • Best of 3 in 1v1 • Zero points",
   },
   {
     id: "tictactoe",
@@ -51,10 +51,10 @@ export const COMMANDS: CommandEntry[] = [
     slashCommand: null,
     prefixCommand: "!tictactoe",
     description:
-      "Play an interactive 3×3 button grid match exclusively against another server friend (bot challenges blocked).",
+      "Open the unified Tic Tac Toe lobby to pick a server friend via User Select Menu or challenge directly with @user on an interactive 3×3 button grid.",
     slashExample: null,
-    prefixExample: "!ttt @user  •  !tictactoe @user",
-    notes: "Prefix alias: !ttt • Friends only (no bot/AI) • Zero points",
+    prefixExample: "!ttt  •  !ttt @user  •  !tictactoe @user",
+    notes: "Prefix alias: !ttt • Unified lobby • Friends only (no bots/AI) • Zero points",
   },
   {
     id: "quiz",
@@ -63,10 +63,10 @@ export const COMMANDS: CommandEntry[] = [
     slashCommand: null,
     prefixCommand: "!quiz",
     description:
-      "Start a 10-round Indonesian quiz immediately (20s/round) across 90 questions; answer by typing a, b, c, or d directly in chat.",
+      "Open a per-channel Quiz Lobby with creator-only Start Quiz button, then play 10 Indonesian rounds across 90 curated questions directly in chat.",
     slashExample: null,
     prefixExample: "!quiz  •  !quiz science easy  •  (answer directly: a / b / c / d)",
-    notes: "No prefix needed to answer • Drop-in multiplayer • Zero bonus points",
+    notes: "Creator clicks Start Quiz • ❌ keeps question open for retry, ✅ advances • Zero bonus points",
   },
 
   // CREATIVE
@@ -101,10 +101,10 @@ export const COMMANDS: CommandEntry[] = [
     slashCommand: null,
     prefixCommand: "!igf",
     description:
-      "Generate a 1080×1080 transparent-background Instagram-style post card PNG using your Discord avatar, display name, and 1 attached or replied image.",
+      "Generate a dynamically sized minimalist Instagram Post Frame PNG fitted to your photo's original aspect ratio (portrait 4:5, square 1:1, or landscape 16:9).",
     slashExample: null,
-    prefixExample: "!igf  •  !igf late night coding",
-    notes: "Prefix-only command (!igf) • Supports PNG, JPG, WebP, GIF (max 10 MB)",
+    prefixExample: "!igf  •  !igf late night coding  •  (reply to image with !igf)",
+    notes: "Prefix-only (!igf) • Dynamic aspect ratio • Omits caption when empty • Max 10 MB",
   },
   {
     id: "say",
@@ -113,7 +113,7 @@ export const COMMANDS: CommandEntry[] = [
     slashCommand: null,
     prefixCommand: "!say",
     description:
-      "Repeat validated user text verbatim as a plain message with all @mentions disabled.",
+      "Repeat validated user text verbatim as a plain message with all @mentions safely disabled.",
     slashExample: null,
     prefixExample: "!say welcome to the server!",
     notes: "Prefix-only command (!say) • Max 2,000 chars • 3s cooldown",
@@ -127,10 +127,34 @@ export const COMMANDS: CommandEntry[] = [
     slashCommand: "/media download",
     prefixCommand: "!download",
     description:
-      "Download public Instagram (/p/, /reel/, /tv/) and TikTok photos or videos with carousel support and automatic chat link detection.",
+      "Download public videos and media from YouTube, TikTok, Instagram, X (Twitter), Facebook, Reddit, and more via yt-dlp with ultra-compact output.",
     slashExample: "/media action:download url:https://www.tiktok.com/...",
     prefixExample: "!dl https://www.instagram.com/reel/...",
-    notes: "Prefix alias: !dl • 10s cooldown • Auto-downloader active in chat",
+    notes: "Prefix alias: !dl • Powered by yt-dlp • Auto-downloader active for TikTok & IG links",
+  },
+  {
+    id: "pin",
+    name: "Pinterest Search",
+    category: "Media",
+    slashCommand: "/pin",
+    prefixCommand: "!pin",
+    description:
+      "Search Pinterest images and videos with clean single-result embeds and interactive Prev / Link / Next pagination buttons.",
+    slashExample: "/pin query:minimalist setup",
+    prefixExample: "!pin minimalist setup",
+    notes: "Interactive pagination • 5-minute per-user session",
+  },
+  {
+    id: "anime",
+    name: "Anime Search (AniList)",
+    category: "Media",
+    slashCommand: "/anime",
+    prefixCommand: "!anime",
+    description:
+      "Look up anime details from AniList including titles, synopsis, rating, format, episodes, studios, genres, title selector menu, and trailer links.",
+    slashExample: "/anime query:Sousou no Frieren",
+    prefixExample: "!anime Sousou no Frieren",
+    notes: "Powered by AniList GraphQL • Ambiguous title select menu • 5s cooldown",
   },
   {
     id: "lyrics",
@@ -169,8 +193,8 @@ export const COMMANDS: CommandEntry[] = [
     description:
       "Ask Midwave AI (Google Gemini 2.5 Flash) with short-term RAM conversation memory, Global Bot Knowledge, and selective Tavily Web Search.",
     slashExample: "/ai question:Explain async/await in TypeScript",
-    prefixExample: "!ai Apa kabar berita teknologi terbaru hari ini?",
-    notes: "15m RAM memory TTL (max 10 msgs) • 8s cooldown • 1,500 chars max • Reply context in !ai",
+    prefixExample: "!ai Apa kabar berita teknologi hari ini?  •  !ai reset chat",
+    notes: "15m RAM memory TTL (max 10 msgs) • !ai reset chat to clear • 8s cooldown • 1,500 chars max",
   },
 
   // UTILITY
@@ -199,6 +223,30 @@ export const COMMANDS: CommandEntry[] = [
     notes: "Max 250 characters • Custom sandboxed parser (no eval)",
   },
   {
+    id: "ping",
+    name: "Ping & Connection Diagnostics",
+    category: "Utility",
+    slashCommand: "/ping",
+    prefixCommand: "!ping",
+    description:
+      "Inspect live WebSocket latency, Message latency, Discord REST API health, Prisma Database status, Gateway state, and Uptime with an interactive Refresh button.",
+    slashExample: "/ping",
+    prefixExample: "!ping",
+    notes: "Owner-locked Refresh button • 3s cooldown",
+  },
+  {
+    id: "about",
+    name: "About Midwave",
+    category: "Utility",
+    slashCommand: null,
+    prefixCommand: "!about",
+    description:
+      "Display the minimalist Midwave bot identity card and overview (listed under Information in !menu / /help).",
+    slashExample: null,
+    prefixExample: "!about",
+    notes: "Prefix-only (!about)",
+  },
+  {
     id: "autorole",
     name: "Auto Role",
     category: "Utility",
@@ -217,10 +265,10 @@ export const COMMANDS: CommandEntry[] = [
     slashCommand: "/help",
     prefixCommand: "!menu",
     description:
-      "Display the interactive Midwave Command Guide with categorized slash and prefix commands.",
+      "Display the Midwave Command Guide with dynamically discovered categories and commands.",
     slashExample: "/help",
     prefixExample: "!menu",
-    notes: "Prefix command changed from !help to !menu",
+    notes: "Prefix command uses !menu",
   },
   {
     id: "feedback",

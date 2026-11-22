@@ -1,8 +1,8 @@
 export const SITE_CONFIG = {
   name: "MIDWAVE",
-  title: "MIDWAVE — Games, Creative Tools, Weather & AI for Discord",
+  title: "MIDWAVE — Games, Creative Tools, Media, Weather & AI for Discord",
   description:
-    "Midwave is a multifunctional Discord entertainment bot featuring four interactive mini-games, three creative image generators, BMKG Indonesia weather forecasts, media downloader & lyrics finder, safe math, 11 social GIFs, and contextual Google Gemini AI with web search.",
+    "Midwave is a multifunctional Discord entertainment bot featuring four interactive mini-games, three creative image generators, multi-platform yt-dlp downloader, AniList & Pinterest search, BMKG Indonesia weather forecasts, lyrics finder, safe math, 11 social GIFs, diagnostics, and contextual Google Gemini AI with web search.",
   discordInviteUrl:
     process.env.NEXT_PUBLIC_DISCORD_INVITE_URL?.trim() ||
     "https://discord.com/oauth2/authorize?client_id=1570491526675431424",
@@ -35,7 +35,11 @@ export const REQUIRED_PERMISSIONS = [
   { name: "Embed Links", note: "Required for structured Discord embeds & welcome message" },
   { name: "Attach Files", note: "Required for /brat, !igf, /qc PNGs, media & feature icons" },
   { name: "Read Message History", note: "Required for reply-mode !qc / !igf and active game boards" },
-  { name: "Add Reactions", note: "Required for automatic ✅ reactions on Quiz chat answers" },
+  { name: "Add Reactions", note: "Required for automatic ❌ / ✅ reactions on Quiz chat answers" },
+  {
+    name: "Use External Emojis",
+    note: "Recommended — renders Midwave custom application emojis cleanly",
+  },
   {
     name: "Manage Roles",
     note: "Optional — required for /autorole automatic member roles",

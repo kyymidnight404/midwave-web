@@ -10,8 +10,8 @@ export function Footer() {
             <div className="font-display text-lg text-white">MIDWAVE</div>
             <p className="text-xs text-[#888888] leading-relaxed max-w-xs">
               Multifunctional Discord entertainment bot: four mini-games, three
-              image generators, BMKG weather, media &amp; social utilities, and
-              contextual Google Gemini AI with web search.
+              image generators, yt-dlp downloader, AniList &amp; Pinterest
+              search, BMKG weather, diagnostics, and contextual Gemini AI.
             </p>
           </div>
 

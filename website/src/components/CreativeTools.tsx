@@ -68,7 +68,7 @@ export function CreativeTools() {
         <div className="lg:col-span-7">
           <div className="border border-[#252525] bg-[#101010] p-4 sm:p-6">
             <div className="flex items-center justify-between font-mono text-[11px] text-[#666666] uppercase mb-4">
-              <span>PREVIEW // 1080 × 1080 TRANSPARENT PNG</span>
+              <span>PREVIEW // DYNAMIC ASPECT RATIO PNG</span>
               <span>FILE: midwave-igf.png</span>
             </div>
 
@@ -92,16 +92,16 @@ export function CreativeTools() {
 
               <div className="my-4 flex-1 border border-dashed border-[#666666] flex flex-col items-center justify-center text-center p-4 bg-transparent">
                 <span className="font-mono text-[11px] text-[#888888] uppercase">
-                  TRANSPARENT CANVAS
+                  DYNAMIC PHOTO FIT
                 </span>
                 <span className="font-mono text-[10px] text-[#666666] mt-1">
-                  1080 × 1080 PNG OVERLAY
+                  4:5 • 1:1 • 16:9 NO CROP
                 </span>
               </div>
 
               <div className="bg-[#050505]/95 border border-white/80 p-3 font-mono text-[11px] text-[#888888] flex items-center justify-between">
                 <span className="text-white">♡  💬  ↗</span>
-                <span>!igf</span>
+                <span>!igf [caption]</span>
               </div>
             </div>
           </div>
@@ -109,20 +109,21 @@ export function CreativeTools() {
 
         <div className="lg:col-span-5 space-y-5">
           <div className="font-mono text-xs text-[#666666] uppercase tracking-widest">
-            TOOL 02 // FRAME OVERLAY
+            TOOL 02 // DYNAMIC POST FRAME
           </div>
           <h3 className="font-display text-xl sm:text-2xl text-white uppercase">
             INSTAGRAM POST FRAME
           </h3>
           <p className="text-[#888888] text-sm sm:text-base leading-relaxed">
-            Turn your Discord identity into an Instagram-style post frame.
+            Frame any attached or replied image inside a minimalist Instagram
+            post card that adapts cleanly to your photo&apos;s aspect ratio.
           </p>
 
           <ul className="space-y-2 font-mono text-xs text-[#888888] border-t border-dotted border-[#252525] pt-4">
-            <li>• Pulls caller&apos;s Discord avatar and display name</li>
-            <li>• Clean Instagram-style post card layout</li>
-            <li>• Square 1080 × 1080 PNG output</li>
-            <li>• Transparent image background for easy layering</li>
+            <li>• Dynamic sizing for portrait (4:5), square (1:1), and landscape (16:9)</li>
+            <li>• Pulls caller&apos;s Discord avatar and display name automatically</li>
+            <li>• Optional caption support (omits caption block cleanly when empty)</li>
+            <li>• Supports PNG, JPG, WebP, and GIF inputs (up to 10 MB)</li>
           </ul>
 
           <div className="flex flex-wrap gap-2 pt-2">
@@ -215,11 +216,11 @@ export function CreativeTools() {
               01 // MEDIA DOWNLOADER
             </div>
             <h4 className="font-display text-base text-white uppercase">
-              IG &amp; TIKTOK DL
+              YT-DLP MULTI-PLATFORM
             </h4>
             <p className="text-xs text-[#888888] leading-relaxed">
-              Download public Instagram posts/reels and TikTok videos via
-              command or automatic chat link detection, with carousel support.
+              Download public videos and media from YouTube, TikTok, Instagram,
+              X, Facebook, and Reddit with compact output and auto-detection.
             </p>
             <div className="flex flex-wrap gap-1.5 pt-1">
               <code className="px-2 py-1 bg-[#101010] border border-[#252525] font-mono text-[11px] text-white">
@@ -233,7 +234,49 @@ export function CreativeTools() {
 
           <div className="p-6 space-y-3 border-b lg:border-r border-dotted border-[#252525]">
             <div className="font-mono text-[11px] text-[#666666] uppercase">
-              02 // LYRICS FINDER
+              02 // PINTEREST SEARCH
+            </div>
+            <h4 className="font-display text-base text-white uppercase">
+              PIN DISCOVERY
+            </h4>
+            <p className="text-xs text-[#888888] leading-relaxed">
+              Search Pinterest images and video pins with clean single-result
+              embeds and interactive Prev / Link / Next pagination buttons.
+            </p>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              <code className="px-2 py-1 bg-[#101010] border border-[#252525] font-mono text-[11px] text-white">
+                /pin
+              </code>
+              <code className="px-2 py-1 bg-[#101010] border border-[#252525] font-mono text-[11px] text-white">
+                !pin
+              </code>
+            </div>
+          </div>
+
+          <div className="p-6 space-y-3 border-b md:border-r lg:border-r-0 border-dotted border-[#252525]">
+            <div className="font-mono text-[11px] text-[#666666] uppercase">
+              03 // ANILIST GRAPHQL
+            </div>
+            <h4 className="font-display text-base text-white uppercase">
+              ANIME LOOKUP
+            </h4>
+            <p className="text-xs text-[#888888] leading-relaxed">
+              Fetch anime synopsis, rating, format, episodes, studios, and
+              trailers from AniList with interactive title selection.
+            </p>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              <code className="px-2 py-1 bg-[#101010] border border-[#252525] font-mono text-[11px] text-white">
+                /anime
+              </code>
+              <code className="px-2 py-1 bg-[#101010] border border-[#252525] font-mono text-[11px] text-white">
+                !anime
+              </code>
+            </div>
+          </div>
+
+          <div className="p-6 space-y-3 border-b lg:border-r border-dotted border-[#252525]">
+            <div className="font-mono text-[11px] text-[#666666] uppercase">
+              04 // LYRICS FINDER
             </div>
             <h4 className="font-display text-base text-white uppercase">
               SONG LYRICS
@@ -252,9 +295,9 @@ export function CreativeTools() {
             </div>
           </div>
 
-          <div className="p-6 space-y-3 border-b md:border-r lg:border-r-0 border-dotted border-[#252525]">
+          <div className="p-6 space-y-3 border-b md:border-r border-dotted border-[#252525]">
             <div className="font-mono text-[11px] text-[#666666] uppercase">
-              03 // BMKG OPEN DATA
+              05 // BMKG OPEN DATA
             </div>
             <h4 className="font-display text-base text-white uppercase">
               INDONESIA WEATHER
@@ -273,9 +316,9 @@ export function CreativeTools() {
             </div>
           </div>
 
-          <div className="p-6 space-y-3 border-b lg:border-b-0 lg:border-r border-dotted border-[#252525]">
+          <div className="p-6 space-y-3 border-b border-dotted border-[#252525]">
             <div className="font-mono text-[11px] text-[#666666] uppercase">
-              04 // SAFE CALCULATOR
+              06 // SAFE CALCULATOR
             </div>
             <h4 className="font-display text-base text-white uppercase">
               MATH EVALUATOR
@@ -294,9 +337,9 @@ export function CreativeTools() {
             </div>
           </div>
 
-          <div className="p-6 space-y-3 border-b md:border-b-0 md:border-r border-dotted border-[#252525]">
+          <div className="p-6 space-y-3 border-b lg:border-b-0 md:border-r border-dotted border-[#252525]">
             <div className="font-mono text-[11px] text-[#666666] uppercase">
-              05 // ANIME EXPRESSIONS
+              07 // ANIME EXPRESSIONS
             </div>
             <h4 className="font-display text-base text-white uppercase">
               11 SOCIAL GIFS
@@ -315,16 +358,37 @@ export function CreativeTools() {
             </div>
           </div>
 
+          <div className="p-6 space-y-3 border-b md:border-b-0 lg:border-r border-dotted border-[#252525]">
+            <div className="font-mono text-[11px] text-[#666666] uppercase">
+              08 // HEALTH &amp; OVERVIEW
+            </div>
+            <h4 className="font-display text-base text-white uppercase">
+              DIAGNOSTICS &amp; INFO
+            </h4>
+            <p className="text-xs text-[#888888] leading-relaxed">
+              Inspect WebSocket, REST API, and Database latency with one-click
+              refresh via /ping, or view bot overview with !about.
+            </p>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              <code className="px-2 py-1 bg-[#101010] border border-[#252525] font-mono text-[11px] text-white">
+                /ping
+              </code>
+              <code className="px-2 py-1 bg-[#101010] border border-[#252525] font-mono text-[11px] text-white">
+                !about
+              </code>
+            </div>
+          </div>
+
           <div className="p-6 space-y-3">
             <div className="font-mono text-[11px] text-[#666666] uppercase">
-              06 // SERVER ONBOARDING
+              09 // SERVER ONBOARDING
             </div>
             <h4 className="font-display text-base text-white uppercase">
               AUTO ROLE &amp; WELCOME
             </h4>
             <p className="text-xs text-[#888888] leading-relaxed">
-              Automatically greets new servers on join and assigns configured
-              member roles via /autorole (Administrator).
+              Automatically greets new servers on join, assigns member roles via
+              /autorole, and routes bug reports via !feedback.
             </p>
             <div className="flex flex-wrap gap-1.5 pt-1">
               <code className="px-2 py-1 bg-[#101010] border border-[#252525] font-mono text-[11px] text-white">

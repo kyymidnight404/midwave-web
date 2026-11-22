@@ -61,12 +61,12 @@ export default function PrivacyPage() {
               03. CREATIVE IMAGE GENERATION &amp; BMKG WEATHER
             </h2>
             <p className="text-sm text-[#888888] leading-relaxed">
-              Text submitted to /media brat, /media qc, !qc, or avatar/image data
-              for !igf are rendered into PNG buffers in memory and returned
-              immediately without saving user uploads to disk. Location queries
-              for /weather or !weather are resolved to Indonesian ADM4 codes and
-              fetched directly from BMKG without storing personal location
-              history.
+              Text submitted to /media brat, /media qc, !qc, or image inputs for
+              !igf are rendered into PNG buffers in memory and returned
+              immediately without saving user uploads to disk. Searches via
+              /weather, /anime, /pin, and /media download pass only your query
+              or public URL to BMKG, AniList, Pinterest, or yt-dlp pipelines
+              without storing personal search histories.
             </p>
           </section>
 

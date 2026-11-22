@@ -19,8 +19,8 @@ export function Hero() {
           </h1>
 
           <p className="text-[#888888] text-base sm:text-lg leading-relaxed max-w-xl">
-            Games, creative tools, BMKG Indonesia weather, and AI assistance
-            built into one Discord bot.
+            Games, creative tools, yt-dlp downloader, AniList &amp; Pinterest search,
+            BMKG Indonesia weather, and AI assistance built into one Discord bot.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -37,7 +37,7 @@ export function Hero() {
             <span aria-hidden="true">·</span>
             <span>03 IMAGE GENERATORS</span>
             <span aria-hidden="true">·</span>
-            <span>BMKG WEATHER &amp; MEDIA</span>
+            <span>MEDIA, ANIME, PIN &amp; BMKG</span>
             <span aria-hidden="true">·</span>
             <span>GEMINI AI + SEARCH</span>
           </div>

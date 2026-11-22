@@ -50,11 +50,13 @@ export default function TermsPage() {
             </h2>
             <p className="text-sm text-[#888888] leading-relaxed">
               Midwave provides four interactive mini-games, three image-generation
-              utilities (/media brat, /media qc / !qc, and !igf), BMKG Indonesia
-              weather forecasts (/weather / !weather), media &amp; social utilities,
-              Auto Role (/autorole), feedback (!feedback), and a Gemini AI
-              assistant (/ai and !ai). Midwave does not provide user profiles,
-              score leaderboards, virtual economies, or paid subscriptions.
+              utilities (/media brat, /media qc / !qc, and dynamic !igf),
+              multi-platform media downloads (/media download), AniList anime
+              search (/anime), Pinterest search (/pin), BMKG Indonesia weather
+              forecasts (/weather), connection diagnostics (/ping), Auto Role
+              (/autorole), feedback (!feedback), and a Gemini AI assistant
+              (/ai and !ai). Midwave does not provide user profiles, score
+              leaderboards, virtual economies, or paid subscriptions.
             </p>
           </section>
 

@@ -2,18 +2,18 @@ export function Multiplayer() {
   const steps = [
     {
       num: "01",
-      title: "CHALLENGE",
-      desc: "Send a 1v1 challenge with !coinflip @user, !rps @user, or !ttt @user — or start !quiz for instant drop-in play.",
+      title: "LOBBY & SELECT",
+      desc: "Run !ttt, !rps, or !coinflip to open a unified lobby with User Select & Start (or Solo Mode), or open a channel lobby with !quiz.",
     },
     {
       num: "02",
-      title: "RESPOND",
-      desc: "Opponents respond directly using interactive Accept / Reject (Terima / Tolak) buttons within 60 seconds.",
+      title: "CONFIRM",
+      desc: "Click Start inside the unified lobby, accept/reject a direct @user invite within 60 seconds, or click Start Quiz as host.",
     },
     {
       num: "03",
       title: "PLAY",
-      desc: "Play using secret/grid buttons or direct chat answers (a/b/c/d) with zero points or score clutter.",
+      desc: "Play in-place on interactive buttons or answer a, b, c, or d in Quiz Battle chat (❌ stays open to retry, ✅ advances).",
     },
   ];
 
