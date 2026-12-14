@@ -107,7 +107,7 @@ function GamePreviewMotif({ id }: { id: string }) {
   );
 }
 
-export function Games() {
+export function Games({ showHeading = true }: { showHeading?: boolean }) {
   const [modalGame, setModalGame] = useState<GameEntry | null>(null);
 
   useEffect(() => {
@@ -125,20 +125,22 @@ export function Games() {
       className="scroll-mt-20 py-16 sm:py-20 lg:py-24 border-t border-mist/80"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-10">
-        <Reveal>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <SectionHeading
-              eyebrow="Mini-Games"
-              title="Play solo or challenge server friends."
-              description="Four interactive games inside Discord using unified button lobbies and zero points, profiles, or leaderboards."
-            />
+        {showHeading && (
+          <Reveal>
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <SectionHeading
+                eyebrow="Mini-Games"
+                title="Play solo or challenge server friends."
+                description="Four interactive games inside Discord using unified button lobbies and zero points, profiles, or leaderboards."
+              />
 
-            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface border border-mist shadow-[var(--mw-shadow-soft-sm)] text-xs font-medium text-slate self-start lg:self-auto">
-              <Sparkles className="w-3.5 h-3.5 text-cobalt" aria-hidden="true" />
-              <span>Purely for fun · Zero points recorded</span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface border border-mist shadow-[var(--mw-shadow-soft-sm)] text-xs font-medium text-slate self-start lg:self-auto">
+                <Sparkles className="w-3.5 h-3.5 text-cobalt" aria-hidden="true" />
+                <span>Purely for fun · Zero points recorded</span>
+              </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {GAMES.map((game, idx) => (

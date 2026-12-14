@@ -9,7 +9,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     id: "what-is-midwave",
     question: "What is Midwave?",
     answer:
-      "Midwave is a multifunctional Discord entertainment bot built with Node.js and discord.js. It combines four interactive mini-games with a unified lobby system, three creative image generators (Brat, Quoted Chat QC, and dynamic Instagram Post Frame), multi-platform media downloading (yt-dlp), Pinterest search (/pin), AniList anime lookup (/anime), Lyrics Finder, live BMKG Indonesia weather forecasts, Safe Math evaluator, 11 social anime GIF actions, connection diagnostics (/ping), Auto Role, and contextual Google Gemini AI with selective Tavily Web Search.",
+      "Midwave is a multifunctional Discord entertainment bot built with Node.js and discord.js. It combines four interactive mini-games with a unified lobby system, four creative image generators (Brat, Quoted Chat QC, dynamic Instagram Post Frame, and Twibbon), multi-platform media downloading (yt-dlp), Pinterest search (/pin), AniList anime lookup (/anime), Lyrics Finder, live BMKG Indonesia weather forecasts, daily check-in streaks (/absen), AFK status (/afk), Safe Math evaluator, 11 social anime GIF actions, connection diagnostics (/ping), Auto Role, bulk message clear (!clear), and contextual Google Gemini AI with selective Tavily Web Search.",
   },
   {
     id: "is-midwave-free",
@@ -33,7 +33,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     id: "save-game-data",
     question: "Does Midwave track points, profiles, or leaderboards?",
     answer:
-      "No. Midwave stores zero user profiles, zero leaderboards, and zero match points or reward bonuses. SQLite is used only to persist active interactive button sessions, Indonesian quiz questions, and /autorole guild configurations—never player scores or AI chat history.",
+      "No. Midwave stores zero global player profiles, zero leaderboards, and zero match points or reward bonuses. SQLite is used only to persist active/recent Game Center sessions (auto-purged 1 hour after completion), 90 Indonesian quiz questions, /autorole guild configurations, /absen daily check-in streaks, and /afk statuses—never AI chat history.",
   },
   {
     id: "weather-bmkg",
@@ -51,7 +51,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     id: "prefix-commands",
     question: "How do I use prefix commands?",
     answer:
-      "In addition to Discord Slash Commands (/), Midwave supports prefix commands using ! by default (for example: !menu, !about, !ping, !anime, !pin, !weather, !brat, !qc, !igf, !dl <url>, !lyrics, !math, !hug @user, !ai, !cf, !rps, !ttt, and !quiz). Quiz answers (a/b/c/d) work directly in chat without any prefix.",
+      "In addition to Discord Slash Commands (/), Midwave supports prefix commands using ! by default (for example: !menu, !about, !ping, !absen, !afk, !anime, !pin, !weather, !brat, !qc, !igf, !twb, !dl <url>, !lyrics, !math, !clear, !hug @user, !ai, !cf, !rps, !ttt, and !quiz). Quiz answers (a/b/c/d) work directly in chat without any prefix.",
   },
   {
     id: "command-not-working",

@@ -31,20 +31,22 @@ const TIER_VARIANT: Record<PermissionTier, "cobalt" | "soft" | "mist"> = {
   Optional: "mist",
 };
 
-export function GettingStarted() {
+export function GettingStarted({ showHeading = true }: { showHeading?: boolean }) {
   return (
     <section
       id="getting-started"
       className="scroll-mt-20 py-16 sm:py-20 lg:py-24 border-t border-mist/80"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-10">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Onboarding"
-            title="How to get started in three steps."
-            description="No dashboards or complicated setup required — authorize Midwave with Discord OAuth2 and start running commands right away."
-          />
-        </Reveal>
+        {showHeading && (
+          <Reveal>
+            <SectionHeading
+              eyebrow="Onboarding"
+              title="How to get started in three steps."
+              description="No dashboards or complicated setup required — authorize Midwave with Discord OAuth2 and start running commands right away."
+            />
+          </Reveal>
+        )}
 
         {/* Three Steps */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -109,7 +111,7 @@ export function GettingStarted() {
                 <span>Add to Discord</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </ButtonLink>
-              <ButtonLink href="#commands" variant="secondary" size="md">
+              <ButtonLink href="/commands" variant="secondary" size="md">
                 <span>Explore Commands</span>
                 <ArrowRight className="w-4 h-4 text-slate" aria-hidden="true" />
               </ButtonLink>

@@ -6,8 +6,8 @@ import { MidwaveMascot } from "./ui/MidwaveMascot";
 
 const HERO_SUMMARY = [
   { label: "4 Mini-Games", icon: Gamepad2 },
-  { label: "3 Creative Generators", icon: ImageIcon },
-  { label: "BMKG Weather", icon: CloudSun },
+  { label: "4 Creative Generators", icon: ImageIcon },
+  { label: "BMKG & Check-in", icon: CloudSun },
   { label: "Gemini AI", icon: Sparkles },
 ] as const;
 
@@ -56,7 +56,7 @@ export function Hero() {
               </ButtonLink>
 
               <ButtonLink
-                href="#features"
+                href="/features"
                 variant="secondary"
                 size="lg"
               >

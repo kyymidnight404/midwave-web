@@ -1,4 +1,4 @@
-import { Bookmark, Heart, MessageCircle, MoreHorizontal, Send, ShieldCheck } from "lucide-react";
+import { Bookmark, Frame, Heart, MessageCircle, MoreHorizontal, Send, ShieldCheck } from "lucide-react";
 import { Badge } from "./ui/Badge";
 import { Card } from "./ui/Card";
 import { Reveal } from "./ui/Reveal";
@@ -15,7 +15,7 @@ export function CreativeTools() {
           <SectionHeading
             eyebrow="Creative Tools"
             title="Generate crisp visuals right inside Discord."
-            description="Three in-memory PNG generators built with clean typography, dynamic aspect ratios, and zero disk storage for uploads."
+            description="Four in-memory PNG generators built with clean typography, dynamic aspect ratios, twibbon framing, and zero disk storage for uploads."
           />
         </Reveal>
 
@@ -253,6 +253,73 @@ export function CreativeTools() {
                     </Badge>
                     <Badge variant="mono" className="px-3 py-1.5 rounded-xl text-xs">
                       !qc
+                    </Badge>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </Reveal>
+
+          {/* 4. Twibbon Composer */}
+          <Reveal>
+            <Card variant="elevated" radius="3xl" className="p-6 sm:p-8 lg:p-10">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <div className="lg:col-span-6 lg:order-2">
+                  <div className="rounded-2xl soft-inset p-4 sm:p-6 space-y-3">
+                    <div className="flex items-center justify-between font-mono text-[11px] text-slate">
+                      <span>1080 × 1080 PNG</span>
+                      <span>twibbon-frame.png</span>
+                    </div>
+
+                    <div className="aspect-square max-w-[300px] mx-auto rounded-2xl transparency-grid-light border border-mist p-4 flex items-center justify-center">
+                      <div className="relative w-full h-full rounded-2xl bg-white border-4 border-cobalt shadow-[var(--mw-shadow-soft-md)] flex flex-col items-center justify-center p-4 text-center">
+                        <div className="w-24 h-24 rounded-full bg-soft-blue/30 border-2 border-dashed border-cobalt flex items-center justify-center text-cobalt mb-3">
+                          <Frame className="w-8 h-8" aria-hidden="true" />
+                        </div>
+                        <span className="font-display text-xs font-bold text-midnight">
+                          Photo Center-Cropped
+                        </span>
+                        <span className="font-mono text-[10px] text-slate mt-1">
+                          Local Frame or Twibbonize URL
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-6 lg:order-1 space-y-5">
+                  <div className="space-y-2">
+                    <Badge variant="soft">Generator 04 · Twibbon Composer</Badge>
+                    <h3 className="font-display text-2xl font-bold text-midnight">
+                      Twibbon Frame Composer
+                    </h3>
+                    <p className="text-sm sm:text-base text-slate leading-relaxed">
+                      Composite your Discord photo into Midwave&apos;s local PNG
+                      frames or any public Twibbonize / direct PNG frame URL.
+                    </p>
+                  </div>
+
+                  <ul className="space-y-2 text-sm text-slate border-t border-mist pt-4">
+                    <li className="flex items-start gap-2.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-cobalt mt-2 shrink-0" aria-hidden="true" />
+                      <span>Use built-in local frames (like Mixue King Maskot) via /twibbon with @napi-rs/canvas</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-cobalt mt-2 shrink-0" aria-hidden="true" />
+                      <span>Or paste any Twibbonize / direct PNG frame URL with !twb and attach your photo</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-cobalt mt-2 shrink-0" aria-hidden="true" />
+                      <span>SSRF-validated URLs, in-memory sharp/canvas rendering, 5s cooldown</span>
+                    </li>
+                  </ul>
+
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <Badge variant="mono" className="px-3 py-1.5 rounded-xl text-xs">
+                      /twibbon
+                    </Badge>
+                    <Badge variant="mono" className="px-3 py-1.5 rounded-xl text-xs">
+                      !twb &lt;url&gt;
                     </Badge>
                   </div>
                 </div>

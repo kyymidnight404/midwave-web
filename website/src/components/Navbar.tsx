@@ -2,29 +2,22 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, MessageCircle, X } from "lucide-react";
-import { NAV_SECTIONS, SITE_CONFIG } from "@/lib/constants";
+import { NAV_LINKS, SITE_CONFIG } from "@/lib/constants";
 import { GitHubIcon } from "./ui/BrandIcons";
 import { ButtonLink } from "./ui/Button";
 import { MidwaveMascot } from "./ui/MidwaveMascot";
 
-const SECTION_GROUP_MAP: Record<string, string> = {
-  hero: "hero",
-  features: "features",
-  "creative-tools": "features",
-  "media-utilities": "features",
-  ai: "features",
-  games: "games",
-  multiplayer: "games",
-  commands: "commands",
-  "getting-started": "commands",
-  faq: "faq",
-};
-
 export function Navbar() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("hero");
   const [scrolled, setScrolled] = useState(false);
+
+  const isRouteActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -33,31 +26,6 @@ export function Navbar() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const observedIds = Object.keys(SECTION_GROUP_MAP);
-    const elements = observedIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0 && visible[0].target.id) {
-          const mapped = SECTION_GROUP_MAP[visible[0].target.id];
-          if (mapped) setActiveSection(mapped);
-        }
-      },
-      { rootMargin: "-22% 0px -60% 0px", threshold: [0.1, 0.35] }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -82,7 +50,7 @@ export function Navbar() {
       <div className="max-w-6xl mx-auto px-5 sm:px-6 h-16 sm:h-[68px] flex items-center justify-between gap-4">
         {/* Brand Logo + Mascot Icon */}
         <Link
-          href="/#hero"
+          href="/"
           className="inline-flex items-center gap-2.5 group shrink-0 rounded-xl focus-visible:outline-2"
         >
           <MidwaveMascot
@@ -97,12 +65,13 @@ export function Navbar() {
 
         {/* Desktop Primary Links */}
         <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
-          {NAV_SECTIONS.map((item) => {
-            const isActive = activeSection === item.id;
+          {NAV_LINKS.map((item) => {
+            const isActive = isRouteActive(item.href);
             return (
               <Link
-                key={item.id}
-                href={`/#${item.id}`}
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "page" : undefined}
                 className={`px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
                   isActive
                     ? "bg-soft-blue/30 text-cobalt font-semibold"
@@ -174,13 +143,14 @@ export function Navbar() {
         >
           <div className="max-w-6xl mx-auto px-5 py-5 space-y-4">
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              {NAV_SECTIONS.map((item) => {
-                const isActive = activeSection === item.id;
+              {NAV_LINKS.map((item) => {
+                const isActive = isRouteActive(item.href);
                 return (
                   <Link
-                    key={item.id}
-                    href={`/#${item.id}`}
+                    key={item.href}
+                    href={item.href}
                     onClick={() => setMenuOpen(false)}
+                    aria-current={isActive ? "page" : undefined}
                     className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium border transition-colors ${
                       isActive
                         ? "bg-soft-blue/25 border-soft-blue text-cobalt font-semibold"

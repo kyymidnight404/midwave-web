@@ -118,6 +118,18 @@ export const COMMANDS: CommandEntry[] = [
     prefixExample: "!say welcome to the server!",
     notes: "Prefix-only command (!say) • Max 2,000 chars • 3s cooldown",
   },
+  {
+    id: "twibbon",
+    name: "Twibbon Composer",
+    category: "Creative",
+    slashCommand: "/twibbon",
+    prefixCommand: "!twb",
+    description:
+      "Apply a local Midwave PNG frame (/twibbon) or any Twibbonize / direct PNG frame URL (!twb) onto your uploaded photo in memory.",
+    slashExample: "/twibbon frame:mixue-crown foto:<image>",
+    prefixExample: "!twb https://twibbonize.com/...  (attach photo)",
+    notes: "Prefix aliases: !twb, !twibbon • Local canvas & sharp composition • 5s cooldown",
+  },
 
   // MEDIA
   {
@@ -130,7 +142,7 @@ export const COMMANDS: CommandEntry[] = [
       "Download public videos and media from YouTube, TikTok, Instagram, X (Twitter), Facebook, Reddit, and more via yt-dlp with ultra-compact output.",
     slashExample: "/media action:download url:https://www.tiktok.com/...",
     prefixExample: "!dl https://www.instagram.com/reel/...",
-    notes: "Prefix alias: !dl • Powered by yt-dlp • Auto-downloader active for TikTok & IG links",
+    notes: "Prefix alias: !dl • Powered by yt-dlp + FFmpeg • Optional chat auto-downloader",
   },
   {
     id: "pin",
@@ -304,5 +316,65 @@ export const COMMANDS: CommandEntry[] = [
     slashExample: null,
     prefixExample: "!knowledge categories  •  !knowledge search games",
     notes: "Prefix-only • Restricted to authorized bot owners / administrators",
+  },
+  {
+    id: "absen",
+    name: "Daily Check-in Streak",
+    category: "Utility",
+    slashCommand: "/absen",
+    prefixCommand: "!absen",
+    description:
+      "Record your daily check-in in WIB (Asia/Jakarta) to build and maintain your streak with a dynamically rendered 3D streak banner.",
+    slashExample: "/absen",
+    prefixExample: "!absen",
+    notes: "Resets daily at 00:00 WIB • Persists streak in SQLite • 5s cooldown",
+  },
+  {
+    id: "afk",
+    name: "AFK Status",
+    category: "Utility",
+    slashCommand: "/afk",
+    prefixCommand: "!afk",
+    description:
+      "Set a persistent AFK status with an optional reason. Automatically clears when you send a message and notifies members who mention you.",
+    slashExample: "/afk alasan:Brb makan siang",
+    prefixExample: "!afk lagi belajar",
+    notes: "Persisted in SQLite • Auto-clears on return",
+  },
+  {
+    id: "clear",
+    name: "Bulk Message Clear",
+    category: "Utility",
+    slashCommand: null,
+    prefixCommand: "!clear",
+    description:
+      "Bulk-delete 1 to 100 recent messages (under 14 days old) in the current channel.",
+    slashExample: null,
+    prefixExample: "!clear 20",
+    notes: "Prefix-only • Requires Administrator (member) & Manage Messages (bot) • 3s cooldown",
+  },
+  {
+    id: "member",
+    name: "RestArea Member Directory",
+    category: "Utility",
+    slashCommand: "/member",
+    prefixCommand: null,
+    description:
+      "Add, update, or remove Discord & Roblox member profiles on the RestArea web directory with role selection and Roblox avatar preview.",
+    slashExample: "/member add user:@friend roblox:username role:warga_ra",
+    prefixExample: null,
+    notes: "Slash-only • Restricted to Administrator or RestArea Admin role",
+  },
+  {
+    id: "servers",
+    name: "Bot Server List",
+    category: "Utility",
+    slashCommand: null,
+    prefixCommand: "!servers",
+    description:
+      "Inspect a paginated list of Discord servers where Midwave is currently active.",
+    slashExample: null,
+    prefixExample: "!servers",
+    notes: "Prefix alias: !guilds • Restricted to authorized bot owners via ephemeral/DM",
   },
 ];
