@@ -6,7 +6,7 @@ import { FAQ_ITEMS } from "@/data/faq";
 import { Reveal } from "./ui/Reveal";
 import { SectionHeading } from "./ui/SectionHeading";
 
-export function FAQ() {
+export function FAQ({ showHeading = true }: { showHeading?: boolean }) {
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0].id);
 
   const toggle = (id: string) => {
@@ -19,14 +19,16 @@ export function FAQ() {
       className="scroll-mt-20 py-16 sm:py-20 lg:py-24 border-t border-mist/80"
     >
       <div className="max-w-4xl mx-auto px-5 sm:px-6 space-y-10">
-        <Reveal>
-          <SectionHeading
-            eyebrow="FAQ"
-            title="Frequently asked questions."
-            description="Clear answers about features, permissions, data handling, and how Midwave operates inside Discord."
-            align="center"
-          />
-        </Reveal>
+        {showHeading && (
+          <Reveal>
+            <SectionHeading
+              eyebrow="FAQ"
+              title="Frequently asked questions."
+              description="Clear answers about features, permissions, data handling, and how Midwave operates inside Discord."
+              align="center"
+            />
+          </Reveal>
+        )}
 
         <div className="space-y-3">
           {FAQ_ITEMS.map((item, idx) => {

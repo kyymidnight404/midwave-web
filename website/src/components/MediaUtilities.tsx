@@ -2,12 +2,16 @@ import {
   Activity,
   Bookmark,
   Calculator,
+  Clock,
   CloudSun,
   Download,
+  Flame,
   Heart,
   Music,
   ShieldCheck,
+  Trash2,
   Tv,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 import { Badge } from "./ui/Badge";
@@ -24,9 +28,9 @@ interface UtilityCardItem {
 
 const UTILITIES: UtilityCardItem[] = [
   {
-    title: "Instagram & TikTok Downloader",
+    title: "Media Downloader",
     description:
-      "Download public videos and media from Instagram, TikTok, YouTube, X, Facebook, and Reddit via yt-dlp with automatic link detection.",
+      "Download public videos and media from Instagram, TikTok, YouTube, X, Facebook, and Reddit via yt-dlp + FFmpeg with optional auto-link detection.",
     commands: ["/media download", "!dl"],
     icon: Download,
   },
@@ -43,6 +47,20 @@ const UTILITIES: UtilityCardItem[] = [
       "Check official BMKG Indonesia forecasts for cities, districts, villages, or ADM4 codes with 3-hour outlook.",
     commands: ["/weather", "!weather", "!cuaca"],
     icon: CloudSun,
+  },
+  {
+    title: "Daily Check-in Streak",
+    description:
+      "Record daily WIB check-ins to build your streak and generate a custom 3D streak banner with your avatar and mw_fire badge.",
+    commands: ["/absen", "!absen"],
+    icon: Flame,
+  },
+  {
+    title: "AFK Status",
+    description:
+      "Set a persistent AFK status with an optional reason. Automatically clears when you chat and notifies members who mention you.",
+    commands: ["/afk", "!afk"],
+    icon: Clock,
   },
   {
     title: "Safe Math Evaluator",
@@ -64,6 +82,20 @@ const UTILITIES: UtilityCardItem[] = [
       "Automatically assign member roles when newcomers join with /autorole, plus welcome embeds and !feedback bug modals.",
     commands: ["/autorole", "!feedback"],
     icon: ShieldCheck,
+  },
+  {
+    title: "Bulk Message Clear",
+    description:
+      "Clean up channels quickly by bulk-deleting 1 to 100 recent messages (under 14 days old) for server Administrators.",
+    commands: ["!clear <1-100>"],
+    icon: Trash2,
+  },
+  {
+    title: "RestArea Member Sync",
+    description:
+      "Register, update, or remove Discord & Roblox member profiles in the RestArea web directory with Roblox avatar previews.",
+    commands: ["/member"],
+    icon: Users,
   },
   {
     title: "Pinterest Search",

@@ -3,6 +3,7 @@ import {
   ArrowRight,
   CloudSun,
   Film,
+  Flame,
   Gamepad2,
   HeartHandshake,
   Palette,
@@ -29,15 +30,15 @@ const FEATURE_CATEGORIES: FeatureCategory[] = [
     description:
       "Four interactive Discord mini-games with unified lobbies, secret 1v1 button choices, and zero points.",
     command: "!ttt @user",
-    href: "#games",
+    href: "/games",
     icon: Gamepad2,
   },
   {
     title: "Creative Tools",
     description:
-      "In-memory PNG generators for Brat artwork, dynamic Instagram Post Frames, Quoted Chat screenshots, and safe echo.",
+      "In-memory PNG generators for Brat artwork, Instagram Post Frames, Quoted Chat, Twibbon frames, and safe echo.",
     command: "/media brat",
-    href: "#creative-tools",
+    href: "/features#creative-tools",
     icon: Palette,
   },
   {
@@ -45,7 +46,7 @@ const FEATURE_CATEGORIES: FeatureCategory[] = [
     description:
       "Download public videos with yt-dlp, browse Pinterest pins, explore AniList anime details, and fetch song lyrics.",
     command: "/media download",
-    href: "#media-utilities",
+    href: "/features#media-utilities",
     icon: Film,
   },
   {
@@ -53,15 +54,23 @@ const FEATURE_CATEGORIES: FeatureCategory[] = [
     description:
       "Live BMKG Indonesia weather forecasts, sandboxed safe math evaluation, and real-time bot connection diagnostics.",
     command: "/weather",
-    href: "#media-utilities",
+    href: "/features#media-utilities",
     icon: CloudSun,
+  },
+  {
+    title: "Check-in & AFK",
+    description:
+      "Build daily WIB check-in streaks with 3D banners (/absen) and set persistent AFK notices (/afk).",
+    command: "/absen",
+    href: "/features#media-utilities",
+    icon: Flame,
   },
   {
     title: "Social Interactions",
     description:
       "Eleven expressive anime GIF reactions including hug, pat, slap, bonk, kick, poke, yeet, wave, laugh, and cry.",
     command: "/social",
-    href: "#media-utilities",
+    href: "/features#media-utilities",
     icon: HeartHandshake,
   },
   {
@@ -69,15 +78,15 @@ const FEATURE_CATEGORIES: FeatureCategory[] = [
     description:
       "Google Gemini 2.5 Flash assistant with RAM-only short-term conversation memory and selective Tavily web search.",
     command: "/ai",
-    href: "#ai",
+    href: "/features#ai",
     icon: Sparkles,
   },
   {
     title: "Server Management",
     description:
-      "Automatic server welcome embeds, /autorole member role assignment, dynamic /help menus, and !feedback modals.",
+      "Welcome embeds, /autorole member assignment, !clear bulk-delete, /member RestArea sync, and !feedback modals.",
     command: "/autorole",
-    href: "#getting-started",
+    href: "/getting-started",
     icon: ShieldCheck,
   },
 ];
@@ -97,14 +106,14 @@ export function FeatureOverview() {
           />
         </Reveal>
 
-        <div className="flex flex-wrap justify-center gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {FEATURE_CATEGORIES.map((category, idx) => {
             const Icon = category.icon;
             return (
               <Reveal
                 key={category.title}
                 delayMs={Math.min(idx * 40, 200)}
-                className="w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.84rem)] flex"
+                className="flex"
               >
                 <Card
                   variant="interactive"

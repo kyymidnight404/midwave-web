@@ -1,0 +1,11 @@
+# Cloudflare Workers/Pages static 301 redirects for legacy/convenience paths
+/feature /features 301
+/command /commands 301
+/game /games 301
+/start /getting-started 301
+/onboarding /getting-started 301
+/permissions /getting-started 301
+/setup /getting-started 301
+/docs /commands 301
+/help /faq 301
+/support /faq 301

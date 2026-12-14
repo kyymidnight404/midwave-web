@@ -39,7 +39,7 @@ function fallbackCopy(text: string): boolean {
   }
 }
 
-export function CommandExplorer() {
+export function CommandExplorer({ showHeading = true }: { showHeading?: boolean }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<"All" | CommandCategory>("All");
   const [mode, setMode] = useState<SyntaxMode>("slash");
@@ -117,34 +117,50 @@ export function CommandExplorer() {
       className="scroll-mt-20 py-16 sm:py-20 lg:py-24 border-t border-mist/80"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-8">
-        <Reveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <SectionHeading
-              eyebrow="Command Reference"
-              title="Everything starts with a command."
-              description="Search and filter every supported Slash (/) and Prefix (!) command."
-            />
+        {showHeading ? (
+          <Reveal>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <SectionHeading
+                eyebrow="Command Reference"
+                title="Everything starts with a command."
+                description="Search and filter every supported Slash (/) and Prefix (!) command."
+              />
 
-            {/* Accessible Copy Notification Pill */}
-            <div
-              role="status"
-              aria-live="polite"
-              className="min-h-[36px] flex items-center"
-            >
-              {copiedInfo && (
-                <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-success/10 border border-success/35 text-success text-xs font-medium shadow-[var(--mw-shadow-soft-sm)]">
-                  <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>
-                    Copied{" "}
-                    <code className="font-mono font-semibold">
-                      {copiedInfo.command}
-                    </code>
-                  </span>
-                </div>
-              )}
+              {/* Accessible Copy Notification Pill */}
+              <div
+                role="status"
+                aria-live="polite"
+                className="min-h-[36px] flex items-center"
+              >
+                {copiedInfo && (
+                  <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-success/10 border border-success/35 text-success text-xs font-medium shadow-[var(--mw-shadow-soft-sm)]">
+                    <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>
+                      Copied{" "}
+                      <code className="font-mono font-semibold">
+                        {copiedInfo.command}
+                      </code>
+                    </span>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        ) : (
+          copiedInfo && (
+            <div role="status" aria-live="polite" className="flex justify-end">
+              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-success/10 border border-success/35 text-success text-xs font-medium shadow-[var(--mw-shadow-soft-sm)]">
+                <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>
+                  Copied{" "}
+                  <code className="font-mono font-semibold">
+                    {copiedInfo.command}
+                  </code>
+                </span>
+              </div>
+            </div>
+          )
+        )}
 
         {/* Search, Mode Tabs & Category Filters */}
         <Card variant="elevated" className="p-4 sm:p-5 space-y-4">

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { NAV_SECTIONS, SITE_CONFIG } from "@/lib/constants";
+import { NAV_LINKS, SITE_CONFIG } from "@/lib/constants";
 import { MidwaveMascot } from "./ui/MidwaveMascot";
 
 export function Footer() {
@@ -11,7 +11,7 @@ export function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-mist">
           {/* Brand Column */}
           <div className="space-y-3.5">
-            <Link href="/#hero" className="inline-flex items-center gap-2.5">
+            <Link href="/" className="inline-flex items-center gap-2.5">
               <MidwaveMascot variant="navbar" decorative />
               <span className="font-display text-lg font-extrabold tracking-tight text-midnight">
                 MIDWAVE
@@ -32,10 +32,10 @@ export function Footer() {
               Navigation
             </div>
             <ul className="space-y-2 text-sm text-slate">
-              {NAV_SECTIONS.map((item) => (
-                <li key={item.id}>
+              {NAV_LINKS.map((item) => (
+                <li key={item.href}>
                   <Link
-                    href={`/#${item.id}`}
+                    href={item.href}
                     className="hover:text-cobalt transition-colors"
                   >
                     {item.label}
